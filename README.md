@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 梅花易数排盘系统
 
-## Getting Started
+基于《易经》的梅花易数在线排盘工具，使用 Next.js 14+ 和 NextUI 构建。
 
-First, run the development server:
+## ✨ 功能特性
+
+- 🕐 **时间起卦**：根据公历时间自动转换农历并计算卦象
+- 🔢 **数字起卦**：支持2-3个数字起卦
+- 📊 **完整卦象**：显示本卦、互卦、变卦
+- ⚖️ **体用分析**：自动判断体用关系
+- 🔥 **五行生克**：详细的五行生克分析
+- 🎨 **现代UI**：使用NextUI组件库，界面美观易用
+
+## 🚀 快速开始
+
+### 安装依赖
+
+```bash
+npm install
+```
+
+### 启动开发服务器
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+在浏览器中打开 [http://localhost:3000](http://localhost:3000) 查看应用。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 构建生产版本
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 📖 核心算法
 
-To learn more about Next.js, take a look at the following resources:
+### 时间起卦流程
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. 公历转农历（使用 lunar-javascript 库）
+2. 计算上卦：`(年地支 + 农历月 + 农历日) % 8`
+3. 计算下卦：`(年地支 + 农历月 + 农历日 + 时地支) % 8`
+4. 计算动爻：`(年地支 + 农历月 + 农历日 + 时地支) % 6`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 数字起卦流程
 
-## Deploy on Vercel
+1. 上卦：`第一个数 % 8`
+2. 下卦：`第二个数 % 8`
+3. 动爻：`第三个数 % 6`（如无第三个数，则用前两数之和）
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 卦象计算
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **本卦**：由上卦和下卦组合而成
+- **互卦**：取本卦中间四爻（2、3、4爻为下互卦，3、4、5爻为上互卦）
+- **变卦**：本卦的动爻阴阳互换后形成
+
+### 体用判断
+
+- 动爻所在的卦为用卦（代表事物或对方）
+- 另一个卦为体卦（代表自己）
+
+### 五行生克
+
+- **体生用**：泄气，费力
+- **体克用**：得财，有利
+- **用生体**：受生，吉利
+- **用克体**：受克，不利
+- **体用比和**：平稳
+
+## 🏗️ 项目结构
+
+```
+meihua-app/
+├── app/                    # Next.js App Router
+│   ├── layout.tsx         # 根布局
+│   ├── page.tsx           # 主页面
+│   ├── providers.tsx      # NextUI Provider
+│   └── globals.css        # 全局样式
+├── components/            # React组件
+│   ├── DivinationForm.tsx       # 起卦表单
+│   ├── HexagramDisplay.tsx      # 卦象展示
+│   └── AnalysisDisplay.tsx      # 分析结果展示
+├── lib/                   # 核心逻辑
+│   ├── bagua.ts          # 八卦映射和六十四卦
+│   ├── wuxing.ts         # 五行生克关系
+│   ├── lunar.ts          # 公历转农历
+│   └── divination.ts     # 起卦核心算法
+└── public/               # 静态资源
+```
+
+## 🛠️ 技术栈
+
+- **框架**：Next.js 14+ (App Router)
+- **语言**：TypeScript
+- **UI库**：NextUI
+- **样式**：Tailwind CSS
+- **农历转换**：lunar-javascript
+
+## 📝 使用说明
+
+### 时间起卦
+
+1. 选择"时间起卦"模式
+2. 选择日期时间（留空使用当前时间）
+3. 点击"起卦"按钮
+
+### 数字起卦
+
+1. 选择"数字起卦"模式
+2. 输入第一个数字（用于上卦）
+3. 输入第二个数字（用于下卦）
+4. （可选）输入第三个数字（用于动爻）
+5. 点击"起卦"按钮
+
+## 🔮 解卦说明
+
+- **本卦**：代表事物的当前状态和起始情况
+- **互卦**：代表事物发展的中间过程和变化趋势
+- **变卦**：代表事物的最终结果和发展方向
+- **体卦**：代表求卦者自身，为主体
+- **用卦**：代表所问之事或对方，为客体
+- **五行生克**：分析体用之间的相互关系，判断吉凶
+
+## ⚠️ 免责声明
+
+本工具仅供学习和娱乐使用，结果仅供参考。梅花易数是中国传统文化的一部分，需要结合实际情况和个人修养进行综合判断。
+
+## 📄 许可证
+
+MIT License
+
